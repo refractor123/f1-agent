@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+f1_cache/
+f1_memory/
+.env
+tyre_model.json
+qualifying_context.json
+race_report_*.json
