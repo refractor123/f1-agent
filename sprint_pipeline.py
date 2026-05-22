@@ -8,7 +8,7 @@ fastf1.Cache.enable_cache('f1_cache')
 def load_sprint_data():
     if not has_sprint():
         print(f'{RACE} {YEAR} does not have a sprint race.')
-        print('Skipping sprint integration — practice model will be used.')
+        print('Skipping sprint integration - practice model will be used.')
         return None
 
     print(f'Loading sprint: {RACE} {YEAR}...')
@@ -49,7 +49,7 @@ def load_sprint_data():
             json.dump(model, f, indent=2)
         print('\nTyre model updated with sprint data.')
     else:
-        print('No tyre model found — run pre_race_pipeline.py first')
+        print('No tyre model found - run pre_race_pipeline.py first')
 
     return sprint_model
 

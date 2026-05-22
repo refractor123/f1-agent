@@ -16,7 +16,7 @@ class F1LiveTiming:
             self._session.load()
             print(f'[LiveTiming] Ready. {len(self._session.laps)} race laps loaded.')
         else:
-            print('[LiveTiming] LIVE MODE — connecting to F1 timing stream...')
+            print('[LiveTiming] LIVE MODE - connecting to F1 timing stream...')
 
     def get_driver_state(self, driver: str, lap: int) -> dict:
         if self.replay and self._session:

@@ -12,7 +12,7 @@ client = anthropic.Anthropic()
 
 # Build the tyre model once at startup and embed it in a second cached system block.
 # This pays for the ~200 token tyre model on the very first API call, then every
-# subsequent call in the race gets a cache hit — effectively free for the whole race.
+# subsequent call in the race gets a cache hit - effectively free for the whole race.
 _tyre_model_str = json.dumps({c: get_tyre_model(c) for c in ['SOFT', 'MEDIUM', 'HARD']},
                               separators=(',', ':'))
 _SYSTEM_BLOCKS = [
@@ -40,7 +40,7 @@ def run_strategy_agent(driver: str, lap: int, rivals: list = [],
     situation = f'{driver} lap {lap} {" ".join(rivals)}'
     history   = get_relevant_history(situation)
 
-    # Only cheap, lap-specific context in the user message — tyre model is in the cached system block
+    # Only cheap, lap-specific context in the user message - tyre model is in the cached system block
     sc_status    = get_safety_car_status(lap)
     recent_pits  = get_recent_pit_stops(lap, window=2)
     ver_position = get_driver_position(driver, lap)
@@ -59,7 +59,7 @@ def run_strategy_agent(driver: str, lap: int, rivals: list = [],
     msg += 'What is your strategy recommendation?'
 
     messages = [{'role': 'user', 'content': msg}]
-    print(f'\n[Agent] Lap {lap} — analysing {driver}...')
+    print(f'\n[Agent] Lap {lap} - analysing {driver}...')
     tool_call_count = 0
 
     for i in range(10):
@@ -73,7 +73,7 @@ def run_strategy_agent(driver: str, lap: int, rivals: list = [],
 
         if resp.stop_reason == 'end_turn':
             text = next((b.text for b in resp.content if hasattr(b, 'text')), '')
-            print(f'[Agent] Done — {tool_call_count} tool calls, {i+1} iterations')
+            print(f'[Agent] Done - {tool_call_count} tool calls, {i+1} iterations')
             return text
 
         if resp.stop_reason == 'tool_use':
@@ -98,19 +98,19 @@ def run_strategy_agent(driver: str, lap: int, rivals: list = [],
                     'content': 'You have used 8 tool calls. STOP calling tools now. Write your final Step 0-7 recommendation immediately.'
                 })
 
-    return 'Agent timeout — insufficient data for recommendation'
+    return 'Agent timeout - insufficient data for recommendation'
 
 def human_gate(recommendation: str) -> str:
-    # Accept "CONFIDENCE: 87%", "Confidence: 87", "confidence:87%" — all valid outputs
+    # Accept "CONFIDENCE: 87%", "Confidence: 87", "confidence:87%" - all valid outputs
     match = re.search(r'CONFIDENCE[:\s]+(\d+)\s*%?', recommendation, re.IGNORECASE)
     if match:
         confidence = int(match.group(1))
     else:
         confidence = 50
-        print('[Gate] WARNING: Could not parse confidence from recommendation — defaulting to 50%')
+        print('[Gate] WARNING: Could not parse confidence from recommendation - defaulting to 50%')
     print(f'\n[Gate] Confidence: {confidence}%')
     if confidence < 60:
-        print('[Gate] LOW CONFIDENCE — human approval needed')
+        print('[Gate] LOW CONFIDENCE - human approval needed')
         return input('APPROVE or REJECT: ')
     print('[Gate] AUTO APPROVED')
     return 'AUTO_APPROVED'

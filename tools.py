@@ -40,7 +40,7 @@ def get_gap_to_rival(driver: str, rival: str, lap: int) -> dict:
             return {'driver': driver, 'rival': rival, 'gap_seconds': 999, 'rival_ahead': False, 'position_loss_risk': False}
         d_pos = int(d_lap.iloc[-1].get('Position', 99))
         r_pos = int(r_lap.iloc[-1].get('Position', 99))
-        # Use cumulative session time — not single lap time — for actual on-track gap
+        # Use cumulative session time - not single lap time - for actual on-track gap
         d_time = d_lap.iloc[-1]['Time'].total_seconds()
         r_time = r_lap.iloc[-1]['Time'].total_seconds()
         gap_seconds = round(abs(d_time - r_time), 2)
@@ -71,7 +71,7 @@ def get_weather(lap: int) -> dict:
             diffs = (weather['Time'] - lap_time).abs()
             row = weather.iloc[diffs.argmin()]
         else:
-            # Proportional fallback — avoids hard clamp to last row
+            # Proportional fallback - avoids hard clamp to last row
             fraction = min(lap / max(session.laps['LapNumber'].max(), 1), 1.0)
             row = weather.iloc[int(fraction * (len(weather) - 1))]
         return {
@@ -119,7 +119,7 @@ def get_tyre_model(compound: str) -> dict:
         return {
             'compound': compound,
             'cliff_lap': cliff,
-            'status': 'historical baseline only — run pre_race_pipeline.py for FP2 model'
+            'status': 'historical baseline only - run pre_race_pipeline.py for FP2 model'
         }
     with open(TYRE_MODEL_FILE) as f:
         model = json.load(f)
@@ -127,7 +127,7 @@ def get_tyre_model(compound: str) -> dict:
 
 def get_safety_car_status(lap: int) -> dict:
     """Return whether a Safety Car or VSC is active at the given lap.
-    A SC/VSC period is a free pit window — always flag it."""
+    A SC/VSC period is a free pit window - always flag it."""
     try:
         rc = session.race_control_messages
         if rc is None or rc.empty:

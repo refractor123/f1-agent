@@ -53,7 +53,7 @@ def build_tyre_model():
     print(f'\n=== PRE-RACE TYRE MODEL BUILDER ===')
     print(f'Circuit: {RACE} {YEAR}\n')
 
-    # Miami sprint weekend — only FP1 available, try FP2 first
+    # Miami sprint weekend - only FP1 available, try FP2 first
     fp_session = None
     for session_type in ['FP2', 'FP1']:
         try:
@@ -67,7 +67,7 @@ def build_tyre_model():
     model = {}
 
     if fp_session is None:
-        print('No practice session available — using historical baselines only')
+        print('No practice session available - using historical baselines only')
         for compound in ['SOFT','MEDIUM','HARD']:
             hist_cliff = baseline[compound]
             model[compound] = {
@@ -84,7 +84,7 @@ def build_tyre_model():
             data = long_runs[long_runs['Compound'] == compound]
             hist_cliff = baseline[compound]
             if len(data) < MIN_STINT_LAPS:
-                print(f'{compound}: insufficient data ({len(data)} laps) — using historical baseline')
+                print(f'{compound}: insufficient data ({len(data)} laps) - using historical baseline')
                 model[compound] = {
                     'cliff_lap': hist_cliff,
                     'deg_per_lap_sec': round(1.5 / hist_cliff, 4),
@@ -96,7 +96,7 @@ def build_tyre_model():
                 continue
             result = fit_degradation(data, compound)
             if 'error' in result:
-                print(f'{compound}: curve fit failed — using historical baseline')
+                print(f'{compound}: curve fit failed - using historical baseline')
                 model[compound] = {
                     'cliff_lap': hist_cliff,
                     'deg_per_lap_sec': round(1.5 / hist_cliff, 4),

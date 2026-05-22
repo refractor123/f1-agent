@@ -6,7 +6,7 @@ tools = [
          "lap": {"type": "integer"}}, "required": ["driver", "lap"]}},
 
     {"name": "get_gap_to_rival",
-     "description": "Get the actual on-track race gap in seconds to a rival. Returns gap_seconds, rival_ahead (bool), position_loss_risk (bool — true if rival is behind within pit stop window).",
+     "description": "Get the actual on-track race gap in seconds to a rival. Returns gap_seconds, rival_ahead (bool), position_loss_risk (bool - true if rival is behind within pit stop window).",
      "input_schema": {"type": "object", "properties": {
          "driver": {"type": "string"}, "rival": {"type": "string"}, "lap": {"type": "integer"}},
          "required": ["driver", "rival", "lap"]}},
@@ -23,13 +23,13 @@ tools = [
          "required": ["driver", "rival", "lap"]}},
 
     {"name": "get_tyre_model",
-     "description": "Get the FP-derived degradation model for a compound. Tyre model is already provided in each message — only call this if you need data for a compound not listed there.",
+     "description": "Get the FP-derived degradation model for a compound. Tyre model is already provided in each message - only call this if you need data for a compound not listed there.",
      "input_schema": {"type": "object", "properties": {
          "compound": {"type": "string", "description": "SOFT, MEDIUM, or HARD"}},
          "required": ["compound"]}},
 
     {"name": "get_safety_car_status",
-     "description": "Check if a Safety Car or VSC is currently active. SC/VSC status is pre-loaded in each message — only call this to re-check for a specific lap.",
+     "description": "Check if a Safety Car or VSC is currently active. SC/VSC status is pre-loaded in each message - only call this to re-check for a specific lap.",
      "input_schema": {"type": "object", "properties": {
          "lap": {"type": "integer"}}, "required": ["lap"]}},
 

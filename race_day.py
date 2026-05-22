@@ -34,11 +34,11 @@ def _get_trigger(lap: int, last_analysed: int, live_rivals: list):
     # Don't fire event triggers on consecutive laps (1 lap minimum cooldown)
     if lap - last_analysed < 1:
         return None
-    # Safety car / VSC — biggest free strategic window
+    # Safety car / VSC - biggest free strategic window
     sc = get_safety_car_status(lap)
     if sc.get('active'):
         return f'{sc["status"]} deployed'
-    # Any live rival just pitted — react immediately
+    # Any live rival just pitted - react immediately
     pits = get_recent_pit_stops(lap, window=1)
     just_pitted = [d for d in pits.get('drivers_who_pitted', []) if d in live_rivals]
     if just_pitted:
@@ -53,13 +53,13 @@ def run_race_day():
 
     print(f'{"="*55}')
     print(f'RED BULL RACE STRATEGY AGENT')
-    print(f'{RACE_NAME} {RACE_YEAR} — Driver: {DRIVER}')
+    print(f'{RACE_NAME} {RACE_YEAR} - Driver: {DRIVER}')
     print(f'Config rivals (fallback): {RIVALS}')
     print(f'Mode: {"REPLAY" if REPLAY_MODE else "LIVE"}')
     print(f'{"="*55}')
 
     for lap in range(1, TOTAL_LAPS + 1):
-        # Resolve actual race-order rivals — handles retirements and position changes
+        # Resolve actual race-order rivals - handles retirements and position changes
         live_rivals = get_race_order(DRIVER, lap, n=2)
         if not live_rivals:
             live_rivals = RIVALS
@@ -71,7 +71,7 @@ def run_race_day():
         last_analysed_lap = lap
         laps_remaining = TOTAL_LAPS - lap
 
-        print(f'\n{"—"*45}')
+        print(f'\n{"-"*45}')
         print(f'LAP {lap} | Trigger: {trigger} | {laps_remaining} laps remaining')
         print(f'Live rivals: {live_rivals}')
 

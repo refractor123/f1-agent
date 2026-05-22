@@ -1,5 +1,5 @@
 # ============================================
-# RED BULL RACE STRATEGY AGENT — CONFIG FILE
+# RED BULL RACE STRATEGY AGENT - CONFIG FILE
 # Change ONLY this file when switching circuits
 # ============================================
 

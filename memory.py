@@ -7,7 +7,7 @@ strategy_db = chroma_client.get_or_create_collection(name='redbull_weekend')
 historical = [
     '2023 Bahrain: VER Medium lap 18, NOR 2.8s behind Soft, pitted. Outcome: held P1.',
     '2022 Hungary: VER Soft lap 15, LEC 1.9s behind Medium, pitted. Outcome: undercut worked, P+2.',
-    '2023 Monaco: VER Medium lap 22, HAM 8s behind, stayed out. Outcome: correct — track position wins.',
+    '2023 Monaco: VER Medium lap 22, HAM 8s behind, stayed out. Outcome: correct - track position wins.',
     '2022 Monza: VER Soft lap 16, rain 40%, pitted for Inters. Outcome: wrong call, lost 4 positions.',
     '2023 Silverstone: VER Hard lap 38, HAM 3.1s behind Medium, pitted fresh Hard. Outcome: won by 3.7s.',
     '2025 Miami: NOR on Medium lap 28, PIA behind on Soft, stayed out. Outcome: lost position to undercut.',
@@ -59,7 +59,7 @@ def get_relevant_history(situation: str) -> str:
 
 def save_decision(lap: int, driver: str, decision: str,
                   outcome: str = 'unknown', actual_rb_decision: str = 'unknown'):
-    doc = f'Lap {lap}: {driver} — Agent: {decision[:80]} — RedBull: {actual_rb_decision}'
+    doc = f'Lap {lap}: {driver} - Agent: {decision[:80]} - RedBull: {actual_rb_decision}'
     try:
         strategy_db.add(documents=[doc], ids=[f'{driver}_lap{lap}'])
     except Exception:

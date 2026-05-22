@@ -12,9 +12,9 @@ def rival_agent(rivals: list, lap: int) -> dict:
     """Scan rivals and predict pit windows using local heuristics.
 
     Threat levels:
-      HIGH  — within 3 laps of compound cliff (pit imminent)
-      MEDIUM — within 6 laps of cliff (building toward stop)
-      LOW   — healthy tyres, no imminent threat
+      HIGH  - within 3 laps of compound cliff (pit imminent)
+      MEDIUM - within 6 laps of cliff (building toward stop)
+      LOW   - healthy tyres, no imminent threat
     Also flags rivals running behind VER within the pit-stop window (~22s)
     because they could gain track position if VER pits first.
     """
@@ -27,7 +27,7 @@ def rival_agent(rivals: list, lap: int) -> dict:
         model = get_tyre_model(compound)
         tyre_cliffs[compound] = model.get('cliff_lap', 99)
 
-    # Drivers who pitted very recently are on fresh rubber — they're a threat, not harmless
+    # Drivers who pitted very recently are on fresh rubber - they're a threat, not harmless
     recent_pits = get_recent_pit_stops(lap, window=2).get('drivers_who_pitted', [])
 
     threats = []
@@ -53,12 +53,12 @@ def rival_agent(rivals: list, lap: int) -> dict:
             just_pitted = driver in recent_pits
 
             if just_pitted and not rival_ahead:
-                # Fresh-tyre rival behind VER — high threat, they will close fast
+                # Fresh-tyre rival behind VER - high threat, they will close fast
                 urgency = 3
                 threats.append(driver)
                 predicted_pit_laps[driver] = lap  # already pitted
             elif laps_to_cliff <= 3:
-                urgency = 3  # about to pit — imminent strategic move
+                urgency = 3  # about to pit - imminent strategic move
                 threats.append(driver)
                 predicted_pit_laps[driver] = lap + max(1, laps_to_cliff)
             elif laps_to_cliff <= 6 or position_loss_risk:
